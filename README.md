@@ -24,7 +24,7 @@ Ein autonomer KI-Agent, der Quellcode automatisch analysiert und strukturierte R
 
 ![Code Review Agent UI](docs/screenshot-ui.png)
 
-> IDE-Style Interface mit Code Review und Security Scan Modi, agentic KI-Loop powered by Anthropic LLM API
+> IDE-Style Interface mit Code Review und Security Scan Modi, agentic KI-Loop powered by Google Gemini API
 
 ## 🏗️ Architektur
 
@@ -47,7 +47,7 @@ Browser → Vercel (React) → Render (FastAPI) → LLM-Agent → Tools → Repo
 ## ✨ Features
 
 - **Agentischer Loop** — das Modell ruft Tools eigenständig auf und iteriert bis zum fertigen Report
-- **Tool Use API** — zwei strukturierte Werkzeuge mit JSON-Schema: `code_analysieren` + `muster_suchen`
+- **Tool Use API** — fünf strukturierte Werkzeuge: `code_analysieren`, `muster_suchen`, `komplexitaet_messen`, `abhaengigkeiten_pruefen` und `testabdeckung_pruefen`
 - **FastAPI Backend** — typsicheres REST-API mit Pydantic v2, CORS, optionaler X-API-Key-Auth
 - **React Frontend** — modernes UI mit TypeScript, Vite und Tailwind CSS v4
 - **Sicherheit** — Path Traversal Protection, bounded Iteration (max. 10), Input-Validierung
@@ -59,7 +59,7 @@ Browser → Vercel (React) → Render (FastAPI) → LLM-Agent → Tools → Repo
 ```bash
 git clone https://github.com/enesdoudouzi-sys/code-review-agent
 cd code-review-agent
-cp .env.example .env          # ANTHROPIC_API_KEY eintragen
+cp .env.example .env          # GOOGLE_API_KEY eintragen
 docker-compose up --build
 ```
 
@@ -91,6 +91,9 @@ python agent.py mein_code.py
 |--------|----------|--------------|
 | `GET` | `/health` | Statusprüfung |
 | `POST` | `/review` | Code-Review starten |
+| `POST` | `/review/stream` | Review mit Live-Events streamen |
+| `POST` | `/review/multi` | Bis zu zehn Dateien reviewen |
+| `POST` | `/review/pr` | Geänderte Python-Dateien eines öffentlichen GitHub-PRs reviewen |
 | `GET` | `/docs` | Swagger-UI |
 
 **Beispiel-Request:**
@@ -157,7 +160,6 @@ code-review-agent/
 |---------|-------------|
 | **Path Traversal Protection** | `datei_lesen()` blockt Pfade außerhalb des Projektverzeichnisses |
 | **Bounded Iteration** | Max. 10 Iterationen verhindert unbegrenzte API-Kosten |
-| **API-Key-Auth** | Optional via `API_KEY` Umgebungsvariable (`X-API-Key` Header) |
 | **Input-Validierung** | Pydantic v2 validiert alle eingehenden Requests |
 
 ## ☁️ Deployment
@@ -166,7 +168,7 @@ code-review-agent/
 ```
 Build Command:  pip install -r backend/requirements.txt
 Start Command:  cd backend && python -m uvicorn main:app --host 0.0.0.0 --port $PORT
-Env Vars:       ANTHROPIC_API_KEY=<your-key>
+Env Vars:       GOOGLE_API_KEY=<your-key>
 ```
 
 **Frontend → Vercel:**
