@@ -18,7 +18,6 @@ Ein autonomer KI-Agent, der Quellcode automatisch analysiert und strukturierte R
 | **Frontend** | https://code-review-agent-js5w.vercel.app |
 | **Backend API** | https://code-review-agent-f9aa.onrender.com |
 | **API Docs** | https://code-review-agent-f9aa.onrender.com/docs |
-| **Review-Historie** | https://code-review-agent-f9aa.onrender.com/history |
 
 ## 📸 Screenshots
 
@@ -48,10 +47,10 @@ Browser → Vercel (React) → Render (FastAPI) → LLM-Agent → Tools → Repo
 
 - **Agentischer Loop** — das Modell ruft Tools eigenständig auf und iteriert bis zum fertigen Report
 - **Tool Use API** — fünf strukturierte Werkzeuge: `code_analysieren`, `muster_suchen`, `komplexitaet_messen`, `abhaengigkeiten_pruefen` und `testabdeckung_pruefen`
-- **FastAPI Backend** — typsicheres REST-API mit Pydantic v2, CORS, optionaler X-API-Key-Auth
+- **FastAPI Backend** — typsicheres REST-API mit Pydantic v2, CORS
 - **React Frontend** — modernes UI mit TypeScript, Vite und Tailwind CSS v4
 - **Sicherheit** — Path Traversal Protection, bounded Iteration (max. 10), Input-Validierung
-- **Tests** — 10 pytest Tests (Unit + Integration) mit gemockten LLM-Calls
+- **Tests** — pytest-Tests (Unit + Integration) mit gemockten LLM-Calls
 - **CI/CD** — GitHub Actions: Backend-Tests + Frontend-Build bei jedem Push
 
 ## 🚀 Quickstart (Docker)
