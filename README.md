@@ -24,7 +24,7 @@ Ein autonomer KI-Agent, der Quellcode automatisch analysiert und strukturierte R
 
 ![Code Review Agent UI](docs/screenshot-ui.png)
 
-> IDE-Style Interface mit Code Review und Security Scan Modi, agentic KI-Loop powered by Anthropic LLM API
+> IDE-Style Interface mit Code Review und Security Scan Modi, agentic KI-Loop powered by Google Gemini API
 
 ## 🏗️ Architektur
 
@@ -59,7 +59,7 @@ Browser → Vercel (React) → Render (FastAPI) → LLM-Agent → Tools → Repo
 ```bash
 git clone https://github.com/enesdoudouzi-sys/code-review-agent
 cd code-review-agent
-cp .env.example .env          # ANTHROPIC_API_KEY eintragen
+cp .env.example .env          # GOOGLE_API_KEY eintragen
 docker-compose up --build
 ```
 
@@ -166,7 +166,7 @@ code-review-agent/
 ```
 Build Command:  pip install -r backend/requirements.txt
 Start Command:  cd backend && python -m uvicorn main:app --host 0.0.0.0 --port $PORT
-Env Vars:       ANTHROPIC_API_KEY=<your-key>
+Env Vars:       GOOGLE_API_KEY=<your-key>
 ```
 
 **Frontend → Vercel:**
