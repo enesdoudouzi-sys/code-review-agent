@@ -18,7 +18,6 @@ Ein autonomer KI-Agent, der Quellcode automatisch analysiert und strukturierte R
 | **Frontend** | https://code-review-agent-js5w.vercel.app |
 | **Backend API** | https://code-review-agent-f9aa.onrender.com |
 | **API Docs** | https://code-review-agent-f9aa.onrender.com/docs |
-| **Review-Historie** | https://code-review-agent-f9aa.onrender.com/history |
 
 ## 📸 Screenshots
 
@@ -47,11 +46,11 @@ Browser → Vercel (React) → Render (FastAPI) → LLM-Agent → Tools → Repo
 ## ✨ Features
 
 - **Agentischer Loop** — das Modell ruft Tools eigenständig auf und iteriert bis zum fertigen Report
-- **Tool Use API** — zwei strukturierte Werkzeuge mit JSON-Schema: `code_analysieren` + `muster_suchen`
-- **FastAPI Backend** — typsicheres REST-API mit Pydantic v2, CORS, optionaler X-API-Key-Auth
+- **Tool Use API** — fünf strukturierte Werkzeuge: `code_analysieren`, `muster_suchen`, `komplexitaet_messen`, `abhaengigkeiten_pruefen` und `testabdeckung_pruefen`
+- **FastAPI Backend** — typsicheres REST-API mit Pydantic v2, CORS
 - **React Frontend** — modernes UI mit TypeScript, Vite und Tailwind CSS v4
 - **Sicherheit** — Path Traversal Protection, bounded Iteration (max. 10), Input-Validierung
-- **Tests** — 10 pytest Tests (Unit + Integration) mit gemockten LLM-Calls
+- **Tests** — pytest-Tests (Unit + Integration) mit gemockten LLM-Calls
 - **CI/CD** — GitHub Actions: Backend-Tests + Frontend-Build bei jedem Push
 
 ## 🚀 Quickstart (Docker)
@@ -91,6 +90,9 @@ python agent.py mein_code.py
 |--------|----------|--------------|
 | `GET` | `/health` | Statusprüfung |
 | `POST` | `/review` | Code-Review starten |
+| `POST` | `/review/stream` | Review mit Live-Events streamen |
+| `POST` | `/review/multi` | Bis zu zehn Dateien reviewen |
+| `POST` | `/review/pr` | Geänderte Python-Dateien eines öffentlichen GitHub-PRs reviewen |
 | `GET` | `/docs` | Swagger-UI |
 
 **Beispiel-Request:**
@@ -157,7 +159,6 @@ code-review-agent/
 |---------|-------------|
 | **Path Traversal Protection** | `datei_lesen()` blockt Pfade außerhalb des Projektverzeichnisses |
 | **Bounded Iteration** | Max. 10 Iterationen verhindert unbegrenzte API-Kosten |
-| **API-Key-Auth** | Optional via `API_KEY` Umgebungsvariable (`X-API-Key` Header) |
 | **Input-Validierung** | Pydantic v2 validiert alle eingehenden Requests |
 
 ## ☁️ Deployment
