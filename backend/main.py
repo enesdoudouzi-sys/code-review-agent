@@ -1,5 +1,6 @@
 """FastAPI Backend für den Code-Review-Agent."""
 
+import logging
 import re
 
 import httpx
@@ -15,6 +16,8 @@ from models import (
     ReviewRequest,
     ReviewResponse,
 )
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Code Review Agent API",
@@ -43,8 +46,12 @@ def review_code(request: ReviewRequest):
     try:
         report = review(request.code, request.dateiname)
         return ReviewResponse(dateiname=request.dateiname, report=report)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Code-Review fehlgeschlagen")
+        raise HTTPException(
+            status_code=500,
+            detail="Review fehlgeschlagen. Bitte später erneut versuchen.",
+        ) from None
 
 
 @app.post("/review/stream")
@@ -74,8 +81,15 @@ def review_multi(request: MultiReviewRequest):
         try:
             report = review(datei.code, datei.dateiname)
             reviews.append(ReviewResponse(dateiname=datei.dateiname, report=report))
-        except Exception as e:
-            reviews.append(ReviewResponse(dateiname=datei.dateiname, report=f"Fehler: {e}", status="error"))
+        except Exception:
+            logger.exception("Multi-Datei-Review fehlgeschlagen für %s", datei.dateiname)
+            reviews.append(
+                ReviewResponse(
+                    dateiname=datei.dateiname,
+                    report="Review fehlgeschlagen. Bitte später erneut versuchen.",
+                    status="error",
+                )
+            )
 
     return MultiReviewResponse(reviews=reviews, dateien_gesamt=len(reviews))
 
@@ -97,8 +111,14 @@ def review_pr(request: PRRequest):
                 raise HTTPException(status_code=404, detail="PR nicht gefunden. Nur öffentliche Repos werden unterstützt.")
             response.raise_for_status()
             dateien = response.json()
-    except httpx.HTTPError as e:
-        raise HTTPException(status_code=502, detail=f"GitHub API nicht erreichbar: {e}")
+    except HTTPException:
+        raise
+    except httpx.HTTPError:
+        logger.exception("GitHub-PR-Dateien konnten nicht geladen werden")
+        raise HTTPException(
+            status_code=502,
+            detail="GitHub ist derzeit nicht erreichbar. Bitte später erneut versuchen.",
+        ) from None
 
     py_dateien = [d for d in dateien if d["filename"].endswith(".py") and d.get("status") != "removed"]
     if not py_dateien:
@@ -112,8 +132,15 @@ def review_pr(request: PRRequest):
                 code = code_response.text
             report = review(code, datei["filename"])
             reviews.append({"dateiname": datei["filename"], "report": report, "status": "success"})
-        except Exception as e:
-            reviews.append({"dateiname": datei["filename"], "report": f"Fehler: {e}", "status": "error"})
+        except Exception:
+            logger.exception("PR-Datei-Review fehlgeschlagen für %s", datei["filename"])
+            reviews.append(
+                {
+                    "dateiname": datei["filename"],
+                    "report": "Review fehlgeschlagen. Bitte später erneut versuchen.",
+                    "status": "error",
+                }
+            )
 
     return {
         "pr_url": request.pr_url,
