@@ -82,7 +82,7 @@ def review_multi(request: MultiReviewRequest):
             report = review(datei.code, datei.dateiname)
             reviews.append(ReviewResponse(dateiname=datei.dateiname, report=report))
         except Exception:
-            logger.exception("Multi-Datei-Review fehlgeschlagen für %s", datei.dateiname)
+            logger.exception("Multi-Datei-Review fehlgeschlagen")
             reviews.append(
                 ReviewResponse(
                     dateiname=datei.dateiname,
@@ -133,7 +133,7 @@ def review_pr(request: PRRequest):
             report = review(code, datei["filename"])
             reviews.append({"dateiname": datei["filename"], "report": report, "status": "success"})
         except Exception:
-            logger.exception("PR-Datei-Review fehlgeschlagen für %s", datei["filename"])
+            logger.exception("PR-Datei-Review fehlgeschlagen")
             reviews.append(
                 {
                     "dateiname": datei["filename"],
