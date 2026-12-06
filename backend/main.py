@@ -1,5 +1,6 @@
 """FastAPI Backend für den Code-Review-Agent."""
 
+import logging
 import re
 
 import httpx
@@ -16,15 +17,24 @@ from models import (
     ReviewResponse,
 )
 
+logger = logging.getLogger(__name__)
+
 app = FastAPI(
     title="Code Review Agent API",
-    description="KI-gestützter Code-Review mit Claude",
+    description="KI-gestützter Code-Review mit Google Gemini",
     version="2.0.0",
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:5174", "http://localhost:3000", "https://code-review-agent-ui.onrender.com"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:3000",
+        "https://code-review-agent-js5w.vercel.app",
+        "https://code-review-agent-seven.vercel.app",
+        "https://code-review-agent-ui.onrender.com",
+    ],
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
@@ -43,8 +53,9 @@ def review_code(request: ReviewRequest):
     try:
         report = review(request.code, request.dateiname)
         return ReviewResponse(dateiname=request.dateiname, report=report)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Code review failed")
+        raise HTTPException(status_code=502, detail="Review could not be completed. Please try again.") from None
 
 
 @app.post("/review/stream")
@@ -52,8 +63,15 @@ def review_code_stream(request: ReviewRequest):
     """Streaming Review — sendet Live-Events während der Agent arbeitet."""
     if not request.code.strip():
         raise HTTPException(status_code=400, detail="Code darf nicht leer sein.")
+    def safe_stream():
+        try:
+            yield from review_stream(request.code, request.dateiname)
+        except Exception:
+            logger.exception("Streaming code review failed")
+            yield 'data: {"type":"error","message":"Review could not be completed. Please try again."}\\n\\n'
+
     return StreamingResponse(
-        review_stream(request.code, request.dateiname),
+        safe_stream(),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
@@ -75,7 +93,8 @@ def review_multi(request: MultiReviewRequest):
             report = review(datei.code, datei.dateiname)
             reviews.append(ReviewResponse(dateiname=datei.dateiname, report=report))
         except Exception as e:
-            reviews.append(ReviewResponse(dateiname=datei.dateiname, report=f"Fehler: {e}", status="error"))
+            logger.exception("Multi-file review failed")
+            reviews.append(ReviewResponse(dateiname=datei.dateiname, report="Review konnte nicht abgeschlossen werden.", status="error"))
 
     return MultiReviewResponse(reviews=reviews, dateien_gesamt=len(reviews))
 
