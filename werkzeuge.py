@@ -9,7 +9,9 @@ _BASISVERZEICHNIS = Path(".").resolve()
 def datei_lesen(pfad: str) -> dict:
     try:
         ziel = Path(pfad).resolve()
-        if not str(ziel).startswith(str(_BASISVERZEICHNIS)):
+        try:
+            ziel.relative_to(_BASISVERZEICHNIS)
+        except ValueError:
             return {"fehler": "Zugriff verweigert: Pfad außerhalb des erlaubten Verzeichnisses."}
         inhalt = ziel.read_text(encoding="utf-8")
         return {"inhalt": inhalt, "zeilen": inhalt.count("\n") + 1}
