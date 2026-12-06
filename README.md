@@ -13,12 +13,13 @@ Ein autonomer KI-Agent, der Quellcode automatisch analysiert und strukturierte R
 
 ## 🌐 Live Demo
 
+> Die gehostete FastAPI-Anwendung nutzt Google Gemini. Das separate CLI-Skript `agent.py` nutzt Anthropic. Die API stellt derzeit keine Review-Historie und keine Benutzeranmeldung bereit.
+
 | Service | URL |
 |---------|-----|
 | **Frontend** | https://code-review-agent-js5w.vercel.app |
 | **Backend API** | https://code-review-agent-f9aa.onrender.com |
 | **API Docs** | https://code-review-agent-f9aa.onrender.com/docs |
-| **Review-Historie** | https://code-review-agent-f9aa.onrender.com/history |
 
 ## 📸 Screenshots
 
@@ -48,7 +49,7 @@ Browser → Vercel (React) → Render (FastAPI) → LLM-Agent → Tools → Repo
 
 - **Agentischer Loop** — das Modell ruft Tools eigenständig auf und iteriert bis zum fertigen Report
 - **Tool Use API** — zwei strukturierte Werkzeuge mit JSON-Schema: `code_analysieren` + `muster_suchen`
-- **FastAPI Backend** — typsicheres REST-API mit Pydantic v2, CORS, optionaler X-API-Key-Auth
+- **FastAPI Backend** — typisiertes REST-API mit Pydantic v2 und CORS; die öffentliche Demo hat derzeit keine Benutzeranmeldung
 - **React Frontend** — modernes UI mit TypeScript, Vite und Tailwind CSS v4
 - **Sicherheit** — Path Traversal Protection, bounded Iteration (max. 10), Input-Validierung
 - **Tests** — 10 pytest Tests (Unit + Integration) mit gemockten LLM-Calls
@@ -157,7 +158,6 @@ code-review-agent/
 |---------|-------------|
 | **Path Traversal Protection** | `datei_lesen()` blockt Pfade außerhalb des Projektverzeichnisses |
 | **Bounded Iteration** | Max. 10 Iterationen verhindert unbegrenzte API-Kosten |
-| **API-Key-Auth** | Optional via `API_KEY` Umgebungsvariable (`X-API-Key` Header) |
 | **Input-Validierung** | Pydantic v2 validiert alle eingehenden Requests |
 
 ## ☁️ Deployment
