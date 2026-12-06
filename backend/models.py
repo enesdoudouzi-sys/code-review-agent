@@ -1,9 +1,9 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ReviewRequest(BaseModel):
-    code: str
-    dateiname: str = "code.py"
+    code: str = Field(..., max_length=100_000)
+    dateiname: str = Field(default="code.py", max_length=200)
 
 
 class ReviewResponse(BaseModel):
@@ -13,8 +13,8 @@ class ReviewResponse(BaseModel):
 
 
 class DateiReview(BaseModel):
-    dateiname: str
-    code: str
+    dateiname: str = Field(..., max_length=200)
+    code: str = Field(..., max_length=100_000)
 
 
 class MultiReviewRequest(BaseModel):
@@ -27,4 +27,4 @@ class MultiReviewResponse(BaseModel):
 
 
 class PRRequest(BaseModel):
-    pr_url: str
+    pr_url: str = Field(..., max_length=500)
