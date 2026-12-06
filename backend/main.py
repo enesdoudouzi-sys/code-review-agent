@@ -68,7 +68,7 @@ def review_code_stream(request: ReviewRequest):
             yield from review_stream(request.code, request.dateiname)
         except Exception:
             logger.exception("Streaming code review failed")
-            yield 'data: {"type":"error","message":"Review could not be completed. Please try again."}\\n\\n'
+            yield 'data: {"type":"error","message":"Review could not be completed. Please try again."}\n\n'
 
     return StreamingResponse(
         safe_stream(),
