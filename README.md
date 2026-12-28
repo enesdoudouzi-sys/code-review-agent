@@ -7,7 +7,7 @@ Ein Lern- und Demo-Prototyp, der Python-Code mit einfachen Analysewerkzeugen und
 ## Was der Prototyp kann
 
 - Python-Code als Text prüfen und einen Bericht streamen oder vollständig zurückgeben.
-- Muster, Verschachtelung, einfache Abhängigkeitsrisiken und mögliche Testabdeckung untersuchen.
+- verdächtige Code-Muster, Verschachtelung und mögliche Testabdeckung untersuchen. Es wird keine vollständige Paket- oder CVE-Prüfung durchgeführt.
 - Bis zu zehn Dateien pro Multi-Review-Anfrage annehmen.
 - Bei öffentlichen GitHub-Pull-Requests bis zu fünf geänderte Python-Dateien prüfen.
 
