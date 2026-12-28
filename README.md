@@ -20,6 +20,10 @@ Ein autonomer KI-Agent, der Quellcode automatisch analysiert und strukturierte R
 | **API Docs** | https://code-review-agent-f9aa.onrender.com/docs |
 | **Review-Historie** | https://code-review-agent-f9aa.onrender.com/history |
 
+## Example: Python-Review
+
+Die [synthetische Demo](examples/review-demo/) enthält absichtlich unsichere Python-Muster, eine manuelle Vergleichsliste und lokale Aufrufschritte. Sie ist nur für Code gedacht, der öffentlich oder ausdrücklich zur Prüfung freigegeben ist.
+
 ## 📸 Screenshots
 
 ![Code Review Agent UI](docs/screenshot-ui.png)
@@ -157,8 +161,12 @@ code-review-agent/
 |---------|-------------|
 | **Path Traversal Protection** | `datei_lesen()` blockt Pfade außerhalb des Projektverzeichnisses |
 | **Bounded Iteration** | Max. 10 Iterationen verhindert unbegrenzte API-Kosten |
-| **API-Key-Auth** | Optional via `API_KEY` Umgebungsvariable (`X-API-Key` Header) |
+| **API-Zugriff** | Der aktuelle Backend-Code prüft keinen `X-API-Key`; die öffentliche Demo ist kein geschützter Teamdienst. |
 | **Input-Validierung** | Pydantic v2 validiert alle eingehenden Requests |
+
+## Pilotangebot
+
+Ein erster bezahlter Schritt kann ein begrenzter Review-Workflow-Workshop für ein Python-Repository sein. Das [Pilotangebot](docs/pilotangebot-code-review.md) beschreibt den Umfang und die Datengrenzen.
 
 ## ☁️ Deployment
 
