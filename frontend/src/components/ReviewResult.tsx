@@ -13,7 +13,7 @@ export function ReviewResult({ report, dateiname, steps = 0 }: Props) {
         <span>📄</span>
         <span className="font-mono text-gray-200">{dateiname}</span>
         {steps > 0 && <span className="text-xs text-gray-500">{steps} Schritte</span>}
-        <span className="ml-auto text-green-400 font-medium">✓ Review abgeschlossen</span>
+        <span className="ml-auto text-green-400 font-medium">✓ KI-Bericht erstellt · bitte prüfen</span>
       </div>
 
       {sections.map((section, i) => (
