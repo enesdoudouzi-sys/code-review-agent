@@ -18,7 +18,7 @@ from models import (
 
 app = FastAPI(
     title="Code Review Agent API",
-    description="KI-gestützter Code-Review mit Claude",
+    description="KI-gestützter Code-Review mit Google Gemini",
     version="2.0.0",
 )
 
