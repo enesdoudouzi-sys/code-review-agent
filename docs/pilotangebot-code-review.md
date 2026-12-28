@@ -1,30 +1,30 @@
-# Pilotangebot: KI-gestützte Reviews für ein Python-Projekt
+# Pilotangebot: Review-Workflow für ein Python-Projekt
 
-## Zielgruppe
+## Für wen
 
-Kleine Entwicklungsteams, die ihre bestehende Review-Checkliste für Python-Änderungen in einem wiederholbaren Ablauf abbilden möchten.
+Kleine Entwicklungsteams, die ihre Prüfkriterien für Python-Änderungen an einem begrenzten Beispielablauf ausprobieren möchten.
 
-## Erster bezahlter Schritt
+## Einstiegsangebot
 
-**199 € Festpreis** für einen 60-minütigen Review-Workflow-Workshop zu einem Python-Projekt. Wir wählen Prüfkriterien und vergleichen den Agent-Bericht mit einer manuellen Referenzprüfung anhand synthetischer Beispiele. Ergebnis ist eine kurze Liste mit Treffern, Fehlalarmen, möglichen Lücken und den nötigen Integrationsschritten.
+**199 € Festpreis** für einen 60-minütigen Workshop zu genau einem Python-Projekt.
 
-Der Festpreis gilt für genau einen Workshop und synthetischen Code. Die vorhandene öffentliche Demo ist nicht für vertrauliche Kundenquellen bestimmt.
+Wir vereinbaren Prüfkriterien und vergleichen einen modellgestützten Review-Bericht mit einer manuellen Referenzprüfung anhand synthetischer Beispiele. Danach erhält das Team eine kurze Liste mit Treffern, möglichen Fehlalarmen, Lücken und Integrationsfragen.
 
-## Späterer Integrationsumfang
+Enthalten:
+- ein 60-minütiges Gespräch;
+- ein gemeinsamer Durchlauf mit synthetischem Code;
+- eine kurze Ergebnisliste mit nächsten Schritten.
 
-Nach erfolgreicher Auswertung kann ein separates Angebot eine CI-Integration, Teamregeln oder eine selbst gehostete Bereitstellung umfassen. Das erfordert vorher eine Prüfung von Authentifizierung, Quoten, Geheimnisverwaltung, Protokollierung und Weitergabe von Quellcode an Google Gemini.
-
-## Nicht enthalten
-
-- Garantierte Fehler- oder Schwachstellenfreiheit.
-- Automatisches Mergen oder Ändern von Quellcode.
-- Zertifizierter Penetrationstest oder vollständiger Sicherheits-Audit.
-- Nutzung vertraulicher Kundendaten über die öffentliche Demo.
+Der Festpreis gilt für einen Workshop. Keine kundenspezifische Entwicklung oder Integration ist enthalten.
 
 ## Daten und Grenzen
 
-Die Review-Anfrage wird an Google Gemini weitergegeben. Der bestehende API-Key-Schutz ist optional konfigurierbar; die öffentliche Demo darf nicht als geschützter Teamdienst behandelt werden. Jede Empfehlung muss von einem Entwickler geprüft werden. KI-Ausgaben können falsch oder unvollständig sein.
+Der öffentliche Demo-Backend-Endpunkt prüft aktuell keinen API-Key. Review-Code wird zur Analyse an Google Gemini übermittelt. Deshalb keine vertraulichen oder proprietären Kundendateien an den öffentlichen Dienst senden. Der Einstiegsworkshop nutzt synthetische Beispiele.
 
-## Erste Nachricht
+Der Agent kann Probleme übersehen oder falsche Hinweise erzeugen. Das Ergebnis ist kein vollständiger Security-Audit und muss von einem Entwickler geprüft werden.
 
-> Hallo [Name], ich entwickle einen KI-gestützten Review-Ablauf für Python-Änderungen. Im kleinen Pilot würden wir eure Prüfkriterien mit synthetischen oder ausdrücklich freigegebenen Beispielen abgleichen und Treffer sowie Fehlalarme dokumentieren. Umfang und Festpreis vereinbaren wir vorher. Das Tool merged nichts automatisch und ersetzt kein manuelles Review. Wäre ein kurzes Gespräch dazu interessant?
+Eine spätere Team- oder CI-Integration braucht ein separates Angebot und vorherige Prüfung von Zugriffsschutz, Quoten, Secret-Management, Protokollierung und Datenaufbewahrung.
+
+## Erste Kontakt-Nachricht
+
+> Hallo [Name], ich teste einen Review-Workflow für Python-Änderungen. Ich biete einen 60-minütigen Workshop für ein Python-Projekt an: Wir vergleichen vereinbarte Prüfkriterien mit synthetischen Beispielen und dokumentieren Treffer und mögliche Lücken. Der Festpreis beträgt 199 €. Vertraulicher Quellcode wird dafür nicht benötigt. Wäre das interessant?
