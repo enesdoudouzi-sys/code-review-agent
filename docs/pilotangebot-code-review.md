@@ -6,9 +6,9 @@ Kleine Entwicklungsteams, die ihre bestehende Review-Checkliste für Python-Änd
 
 ## Erster bezahlter Schritt
 
-Ein bezahlter Review-Workflow-Workshop für ein Repository: Wir wählen eine kleine Menge repräsentativer, freigegebener Beispiele, vereinbaren Prüfkriterien und vergleichen den Agent-Bericht mit einer manuellen Referenzprüfung. Ergebnis ist eine Liste mit Treffern, Fehlalarmen, übersehenen Problemen und den nötigen Integrationsschritten.
+**199 € Festpreis** für einen 60-minütigen Review-Workflow-Workshop zu einem Python-Projekt. Wir wählen Prüfkriterien und vergleichen den Agent-Bericht mit einer manuellen Referenzprüfung anhand synthetischer Beispiele. Ergebnis ist eine kurze Liste mit Treffern, Fehlalarmen, möglichen Lücken und den nötigen Integrationsschritten.
 
-Umfang, Zeit und Festpreis werden vorab schriftlich festgelegt. Die vorhandene öffentliche Demo ist nur für synthetische oder ausdrücklich freigegebene Beispiele bestimmt.
+Der Festpreis gilt für genau einen Workshop und synthetischen Code. Die vorhandene öffentliche Demo ist nicht für vertrauliche Kundenquellen bestimmt.
 
 ## Späterer Integrationsumfang
 
