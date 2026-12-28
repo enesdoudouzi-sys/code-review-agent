@@ -128,16 +128,14 @@ export default function App() {
         <span className="text-2xl">🤖</span>
         <div>
           <h1 className="text-lg font-bold text-white">Code Review Agent</h1>
-          <p className="text-xs text-gray-400">Powered by Claude · Anthropic</p>
+          <p className="text-xs text-gray-400">Google Gemini · KI-Vorschläge manuell prüfen</p>
         </div>
-        <div className="ml-auto flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-green-400"></span>
-          <span className="text-xs text-gray-400">API online</span>
-        </div>
+
       </header>
 
       {/* Main */}
       <main className="max-w-5xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div role="note" className="lg:col-span-2 rounded-lg border border-amber-800 bg-amber-950/30 px-4 py-3 text-xs leading-relaxed text-amber-200">Demo-Hinweis: Code wird an Google Gemini übermittelt. Der öffentliche API-Endpunkt prüft aktuell keinen API-Key. Verwende nur synthetischen, öffentlichen oder ausdrücklich freigegebenen Code; das Ergebnis ist kein vollständiger Sicherheits-Audit.</div>
         {/* Left: Input */}
         <section>
           <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Code eingeben</h2>
@@ -153,7 +151,7 @@ export default function App() {
 
         {/* Right: Result */}
         <section>
-          <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Review Report</h2>
+          <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Review-Ergebnis</h2>
 
           {error && (
             <div className="bg-red-900/40 border border-red-700 rounded-lg p-4 text-sm text-red-300">
@@ -195,7 +193,7 @@ export default function App() {
           {!report && !loading && !error && steps.length === 0 && (
             <div className="flex flex-col items-center justify-center h-64 text-gray-600 gap-2">
               <span className="text-4xl">📋</span>
-              <p className="text-sm">Report erscheint hier nach dem Review</p>
+              <p className="text-sm">KI-Vorschläge erscheinen hier nach der Prüfung</p>
             </div>
           )}
         </section>
