@@ -1,184 +1,91 @@
-# 🤖 KI Code-Review-Agent
+# KI Code-Review-Agent
 
-[![CI](https://github.com/enesdoudouzi-sys/code-review-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/enesdoudouzi-sys/code-review-agent/actions/workflows/ci.yml)
-[![Backend](https://img.shields.io/badge/Backend-Live%20on%20Render-46E3B7?logo=render)](https://code-review-agent-f9aa.onrender.com/health)
-[![Frontend](https://img.shields.io/badge/Frontend-Live%20on%20Vercel-000000?logo=vercel)](https://code-review-agent-js5w.vercel.app)
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://reactjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose)
+Ein Lern- und Demo-Prototyp, der Python-Code mit einfachen Analysewerkzeugen und Google Gemini prüft und einen strukturierten Bericht zu Sicherheit, Stil und Logik erzeugt.
 
-Ein autonomer KI-Agent, der Quellcode automatisch analysiert und strukturierte Reviews mit Sicherheits-, Stil- und Logik-Feedback generiert — gebaut auf einem echten agentischen Loop mit Tool Use.
+> **Datenhinweis:** Der öffentliche Demo-Backend-Endpunkt hat aktuell keine API-Key-Prüfung. Review-Inhalte werden an Google Gemini übermittelt. Nur synthetischen, öffentlichen oder ausdrücklich freigegebenen Code verwenden.
 
-## 🌐 Live Demo
+## Was der Prototyp kann
 
-| Service | URL |
-|---------|-----|
-| **Frontend** | https://code-review-agent-js5w.vercel.app |
-| **Backend API** | https://code-review-agent-f9aa.onrender.com |
-| **API Docs** | https://code-review-agent-f9aa.onrender.com/docs |
-| **Review-Historie** | https://code-review-agent-f9aa.onrender.com/history |
+- Python-Code als Text prüfen und einen Bericht streamen oder vollständig zurückgeben.
+- Muster, Verschachtelung, einfache Abhängigkeitsrisiken und mögliche Testabdeckung untersuchen.
+- Bis zu zehn Dateien pro Multi-Review-Anfrage annehmen.
+- Bei öffentlichen GitHub-Pull-Requests bis zu fünf geänderte Python-Dateien prüfen.
 
-## Example: Python-Review
+Diese Prüfungen sind heuristisch und modellgestützt. Sie ersetzen weder Tests noch ein manuelles Review oder einen vollständigen Sicherheits-Audit.
 
-Die [synthetische Demo](examples/review-demo/) enthält absichtlich unsichere Python-Muster, eine manuelle Vergleichsliste und lokale Aufrufschritte. Sie ist nur für Code gedacht, der öffentlich oder ausdrücklich zur Prüfung freigegeben ist.
+## Demo
 
-## 📸 Screenshots
+Die [synthetische Python-Demo](examples/review-demo/) enthält absichtlich unsichere Muster und eine manuelle Vergleichsliste. Sie ist für lokale Vorführungen gedacht und wird nicht ausgeführt.
 
-![Code Review Agent UI](docs/screenshot-ui.png)
+## Lokal starten
 
-> IDE-Style Interface mit Code Review und Security Scan Modi, agentic KI-Loop powered by Google Gemini API
+Voraussetzungen: Python 3.11+, Node.js und ein Google Gemini API-Key.
 
-## 🏗️ Architektur
-
-```
-┌──────────────────────────────────────────────────────────┐
-│                    Code-Review-Agent                     │
-├──────────────┬──────────────────┬───────────────────────┤
-│   Frontend   │      Backend     │       KI-Agent        │
-│  React + TS  │    FastAPI       │   Agentic Loop        │
-│  Vite + TW   │    Pydantic v2   │   Tool Use API        │
-│   Vercel     │     Render       │   LLM-Integration     │
-└──────────────┴──────────────────┴───────────────────────┘
-```
-
-**Datenfluss:**
-```
-Browser → Vercel (React) → Render (FastAPI) → LLM-Agent → Tools → Report
-```
-
-## ✨ Features
-
-- **Agentischer Loop** — das Modell ruft Tools eigenständig auf und iteriert bis zum fertigen Report
-- **Tool Use API** — zwei strukturierte Werkzeuge mit JSON-Schema: `code_analysieren` + `muster_suchen`
-- **FastAPI Backend** — typsicheres REST-API mit Pydantic v2, CORS, optionaler X-API-Key-Auth
-- **React Frontend** — modernes UI mit TypeScript, Vite und Tailwind CSS v4
-- **Sicherheit** — Path Traversal Protection, bounded Iteration (max. 10), Input-Validierung
-- **Tests** — 10 pytest Tests (Unit + Integration) mit gemockten LLM-Calls
-- **CI/CD** — GitHub Actions: Backend-Tests + Frontend-Build bei jedem Push
-
-## 🚀 Quickstart (Docker)
+Backend in einem Terminal:
 
 ```bash
-git clone https://github.com/enesdoudouzi-sys/code-review-agent
-cd code-review-agent
-cp .env.example .env          # GOOGLE_API_KEY eintragen
-docker-compose up --build
-```
-
-→ Frontend: http://localhost:5173  
-→ API Docs: http://localhost:8000/docs
-
-## 💻 Lokale Entwicklung
-
-**Backend:**
-```bash
+export GOOGLE_API_KEY="dein-api-key"
 pip install -r backend/requirements.txt
-cd backend && uvicorn main:app --reload
+cd backend
+uvicorn main:app --reload
 ```
 
-**Frontend:**
+Frontend in einem zweiten Terminal:
+
 ```bash
-cd frontend && npm install && npm run dev
+cd frontend
+npm install
+npm run dev
 ```
 
-**CLI-Modus:**
+Das Frontend verwendet den Vite-Proxy zur lokalen API auf Port 8000. Öffne `http://localhost:5173`; Swagger ist unter `http://localhost:8000/docs` erreichbar.
+
+Alternativ mit Docker Compose:
+
 ```bash
-pip install -r requirements.txt
-python agent.py mein_code.py
+cp .env.example .env
+# GOOGLE_API_KEY in .env setzen
+docker compose up --build
 ```
 
-## 🔌 API-Endpoints
+## API
 
-| Method | Endpoint | Beschreibung |
-|--------|----------|--------------|
-| `GET` | `/health` | Statusprüfung |
-| `POST` | `/review` | Code-Review starten |
-| `GET` | `/docs` | Swagger-UI |
+| Methode | Route | Funktion |
+|---|---|---|
+| `GET` | `/health` | Status prüfen |
+| `POST` | `/review` | vollständigen Review-Bericht erzeugen |
+| `POST` | `/review/stream` | Review-Fortschritt als Server-Sent Events streamen |
+| `POST` | `/review/multi` | mehrere Dateien prüfen, maximal zehn |
+| `POST` | `/review/pr` | öffentliche GitHub-PR-Dateien abrufen und Python-Dateien prüfen |
 
-**Beispiel-Request:**
+Beispiel für einen Code-Review:
+
 ```bash
-curl -X POST https://code-review-agent-f9aa.onrender.com/review \
+curl -X POST http://localhost:8000/review \
   -H "Content-Type: application/json" \
-  -d '{"code": "def add(a, b): return a + b", "dateiname": "math.py"}'
+  -d '{"code":"def add(a, b): return a + b", "dateiname":"math.py"}'
 ```
 
-**Beispiel-Response:**
-```json
-{
-  "dateiname": "math.py",
-  "report": "## 🔒 Sicherheit\n- Keine Probleme gefunden.\n\n## ✏️ Stil\n...",
-  "status": "success"
-}
-```
+## Angebot für einen ersten Workshop
 
-## 🧪 Tests
+**199 € Festpreis** für einen 60-minütigen Review-Workflow-Workshop zu einem Python-Projekt. Wir vergleichen vereinbarte Prüfkriterien mit synthetischen Beispielen und dokumentieren Treffer, mögliche Fehlalarme und Lücken. Details im [Pilotangebot](docs/pilotangebot-code-review.md).
+
+## Daten und Betriebsgrenzen
+
+- Der aktuelle Backend-Code prüft keinen `X-API-Key`.
+- Eine selbst gehostete oder teamweite Nutzung braucht vorher Authentifizierung, Quoten, Secret-Management und eine klare Datenaufbewahrung.
+- Der Agent kann Probleme übersehen oder falsche Hinweise erzeugen.
+- Keine vertraulichen Kundendateien an den öffentlichen Demo-Dienst senden.
+
+## Technik
+
+Python · FastAPI · Google Gemini · React · TypeScript · Vite · Docker · GitHub Actions
+
+## Tests
+
+Das Repository enthält Backend-Tests und einen CI-Workflow. Lokal ausführen:
 
 ```bash
 pip install pytest httpx
 pytest tests/ -v
-```
-
-```
-tests/test_werkzeuge.py::test_muster_suchen_findet_treffer       PASSED
-tests/test_werkzeuge.py::test_muster_suchen_kein_treffer         PASSED
-tests/test_werkzeuge.py::test_muster_suchen_ungueltiges_muster   PASSED
-tests/test_werkzeuge.py::test_muster_suchen_mehrere_treffer      PASSED
-tests/test_werkzeuge.py::test_datei_lesen_nicht_gefunden         PASSED
-tests/test_werkzeuge.py::test_datei_lesen_path_traversal_geblockt PASSED
-tests/test_api.py::test_health                                   PASSED
-tests/test_api.py::test_leerer_code_gibt_400                     PASSED
-tests/test_api.py::test_fehlender_body_gibt_422                  PASSED
-tests/test_api.py::test_review_erfolg_mit_mock                   PASSED
-```
-
-## 📁 Projektstruktur
-
-```
-code-review-agent/
-├── agent.py              # CLI-Agent (Agentic Loop)
-├── werkzeuge.py          # Tool-Definitionen (datei_lesen, muster_suchen)
-├── backend/
-│   ├── agent.py          # Backend-Agent (Agentic Loop)
-│   ├── main.py           # FastAPI-App (CORS, Auth, Endpoints)
-│   ├── models.py         # Pydantic-Modelle
-│   ├── werkzeuge.py      # Backend-Werkzeuge
-│   └── requirements.txt
-├── frontend/             # React + TypeScript + Vite + Tailwind
-├── tests/
-│   ├── test_werkzeuge.py # Unit-Tests
-│   └── test_api.py       # Integrations-Tests
-├── .github/workflows/    # GitHub Actions CI
-├── render.yaml           # Render Deployment-Konfiguration
-├── docker-compose.yml
-└── .env.example
-```
-
-## 🔒 Sicherheitsfeatures
-
-| Feature | Beschreibung |
-|---------|-------------|
-| **Path Traversal Protection** | `datei_lesen()` blockt Pfade außerhalb des Projektverzeichnisses |
-| **Bounded Iteration** | Max. 10 Iterationen verhindert unbegrenzte API-Kosten |
-| **API-Zugriff** | Der aktuelle Backend-Code prüft keinen `X-API-Key`; die öffentliche Demo ist kein geschützter Teamdienst. |
-| **Input-Validierung** | Pydantic v2 validiert alle eingehenden Requests |
-
-## Pilotangebot
-
-Ein erster bezahlter Schritt kann ein begrenzter Review-Workflow-Workshop für ein Python-Repository sein. Das [Pilotangebot](docs/pilotangebot-code-review.md) beschreibt den Umfang und die Datengrenzen.
-
-## ☁️ Deployment
-
-**Backend → Render:**
-```
-Build Command:  pip install -r backend/requirements.txt
-Start Command:  cd backend && python -m uvicorn main:app --host 0.0.0.0 --port $PORT
-Env Vars:       GOOGLE_API_KEY=<your-key>
-```
-
-**Frontend → Vercel:**
-```
-Root Directory: frontend
-Env Vars:       VITE_API_URL=https://code-review-agent-f9aa.onrender.com
 ```
