@@ -1,6 +1,7 @@
 """Code-Review-Agent – agentic loop mit Google Gemini API und Tool Use."""
 
 import json
+import logging
 import os
 from typing import Generator
 
@@ -11,6 +12,7 @@ from werkzeuge import WERKZEUG_DEFINITIONEN, WERKZEUG_MAP
 
 MODEL = "models/gemini-3.5-flash"
 MAX_ITERATIONEN = 10
+logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """Du bist ein erfahrener Senior-Software-Ingenieur und Code-Reviewer.
 Analysiere den bereitgestellten Code gründlich mithilfe der verfügbaren Werkzeuge.
@@ -161,7 +163,7 @@ def review_stream(code: str, dateiname: str = "code.py") -> Generator[str, None,
 
         yield event({"type": "error", "message": "Maximale Review-Dauer erreicht. Bitte den Review erneut starten."})
     except Exception:
-        logging.getLogger(__name__).exception("Gestreamtes Code-Review fehlgeschlagen")
+        logger.exception("Gestreamtes Code-Review fehlgeschlagen")
         yield event({"type": "error", "message": "Review fehlgeschlagen. Bitte später erneut versuchen."})
 
 
