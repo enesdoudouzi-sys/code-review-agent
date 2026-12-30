@@ -1,6 +1,7 @@
 """FastAPI Backend für den Code-Review-Agent."""
 
 import logging
+import os
 import re
 
 import httpx
@@ -21,15 +22,30 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Code Review Agent API",
-    description="KI-gestützter Code-Review mit Claude",
+    description="KI-gestützter Code-Review mit Google Gemini",
     version="2.0.0",
 )
 
+_DEFAULT_CORS_ORIGINS = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://localhost:3000",
+    "https://code-review-agent-ui.onrender.com",
+    "https://code-review-agent-js5w.vercel.app",
+    "https://code-review-agent-seven.vercel.app",
+]
+_CONFIGURED_CORS_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
+]
+_CORS_ORIGINS = list(dict.fromkeys(_DEFAULT_CORS_ORIGINS + _CONFIGURED_CORS_ORIGINS))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:5174", "http://localhost:3000", "https://code-review-agent-ui.onrender.com"],
+    allow_origins=_CORS_ORIGINS,
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "X-API-Key"],
 )
 
 
