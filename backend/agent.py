@@ -1,6 +1,7 @@
 """Code-Review-Agent – agentic loop mit Google Gemini API und Tool Use."""
 
 import json
+import logging
 import os
 from typing import Generator
 
@@ -11,6 +12,7 @@ from werkzeuge import WERKZEUG_DEFINITIONEN, WERKZEUG_MAP
 
 MODEL = "models/gemini-3.5-flash"
 MAX_ITERATIONEN = 10
+logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = """Du bist ein erfahrener Senior-Software-Ingenieur und Code-Reviewer.
 Analysiere den bereitgestellten Code gründlich mithilfe der verfügbaren Werkzeuge.
@@ -114,51 +116,55 @@ def review(code: str, dateiname: str = "code.py") -> str:
 
 def review_stream(code: str, dateiname: str = "code.py") -> Generator[str, None, None]:
     """Streamt den Review-Prozess als Server-Sent Events."""
-    client = _get_client()
-    config = types.GenerateContentConfig(
-        system_instruction=SYSTEM_PROMPT,
-        tools=[_build_tool()],
-    )
-    contents = [f"Bitte reviewe folgenden Code aus der Datei `{dateiname}`:\n\n```\n{code}\n```"]
-
     def event(data: dict) -> str:
         return f"data: {json.dumps(data, ensure_ascii=False)}\n\n"
 
     yield event({"type": "start", "dateiname": dateiname})
 
-    for iteration in range(MAX_ITERATIONEN):
-        yield event({"type": "thinking", "iteration": iteration + 1})
-
-        antwort = client.models.generate_content(
-            model=MODEL,
-            contents=contents,
-            config=config,
+    try:
+        client = _get_client()
+        config = types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
+            tools=[_build_tool()],
         )
+        contents = [f"Bitte reviewe folgenden Code aus der Datei `{dateiname}`:\n\n```\n{code}\n```"]
 
-        aufrufe = _fn_calls(antwort)
-        if not aufrufe:
-            yield event({"type": "report", "content": antwort.text})
-            yield event({"type": "done"})
-            return
+        for iteration in range(MAX_ITERATIONEN):
+            yield event({"type": "thinking", "iteration": iteration + 1})
 
-        contents.append(antwort.candidates[0].content)
-        fn_parts = []
-        for fc in aufrufe:
-            args = dict(fc.args)
-            yield event({"type": "tool_call", "name": fc.name, "input": args})
-
-            ergebnis = _ausfuehren(fc.name, args)
-            yield event({"type": "tool_result", "name": fc.name, "result": ergebnis})
-
-            fn_parts.append(
-                types.Part.from_function_response(
-                    name=fc.name,
-                    response={"result": json.dumps(ergebnis, ensure_ascii=False)},
-                )
+            antwort = client.models.generate_content(
+                model=MODEL,
+                contents=contents,
+                config=config,
             )
-        contents.append(types.Content(role="user", parts=fn_parts))
 
-    yield event({"type": "error", "message": "Max. Iterationen erreicht"})
+            aufrufe = _fn_calls(antwort)
+            if not aufrufe:
+                yield event({"type": "report", "content": antwort.text or ""})
+                yield event({"type": "done"})
+                return
+
+            contents.append(antwort.candidates[0].content)
+            fn_parts = []
+            for fc in aufrufe:
+                args = dict(fc.args)
+                yield event({"type": "tool_call", "name": fc.name, "input": args})
+
+                ergebnis = _ausfuehren(fc.name, args)
+                yield event({"type": "tool_result", "name": fc.name, "result": ergebnis})
+
+                fn_parts.append(
+                    types.Part.from_function_response(
+                        name=fc.name,
+                        response={"result": json.dumps(ergebnis, ensure_ascii=False)},
+                    )
+                )
+            contents.append(types.Content(role="user", parts=fn_parts))
+
+        yield event({"type": "error", "message": "Maximale Review-Dauer erreicht. Bitte den Review erneut starten."})
+    except Exception:
+        logger.exception("Gestreamtes Code-Review fehlgeschlagen")
+        yield event({"type": "error", "message": "Review fehlgeschlagen. Bitte später erneut versuchen."})
 
 
 if __name__ == "__main__":

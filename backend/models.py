@@ -1,9 +1,12 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+MAX_CODE_CHARACTERS = 100_000
+MAX_REVIEW_FILES = 10
 
 
 class ReviewRequest(BaseModel):
-    code: str
-    dateiname: str = "code.py"
+    code: str = Field(..., min_length=1, max_length=MAX_CODE_CHARACTERS)
+    dateiname: str = Field(default="code.py", min_length=1, max_length=255)
 
 
 class ReviewResponse(BaseModel):
@@ -13,12 +16,12 @@ class ReviewResponse(BaseModel):
 
 
 class DateiReview(BaseModel):
-    dateiname: str
-    code: str
+    dateiname: str = Field(..., min_length=1, max_length=255)
+    code: str = Field(..., min_length=1, max_length=MAX_CODE_CHARACTERS)
 
 
 class MultiReviewRequest(BaseModel):
-    dateien: list[DateiReview]
+    dateien: list[DateiReview] = Field(..., min_length=1, max_length=MAX_REVIEW_FILES)
 
 
 class MultiReviewResponse(BaseModel):
@@ -27,4 +30,4 @@ class MultiReviewResponse(BaseModel):
 
 
 class PRRequest(BaseModel):
-    pr_url: str
+    pr_url: str = Field(..., min_length=1, max_length=2048)
